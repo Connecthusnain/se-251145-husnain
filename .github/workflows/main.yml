@@ -1,6 +1,6 @@
-# My simple CI pipeline for the DevOps assignment
+# My simple CI/CD pipeline for the DevOps assignment
 # Author: Husnain Salamat (SE-251145)
-# This runs automatically every time I push code to the main branch
+# Runs automatically on every push to main, builds a Docker image and pushes it to Docker Hub
 
 name: Simple CI Pipeline
 
@@ -16,17 +16,24 @@ jobs:
       - name: Get my code from GitHub
         uses: actions/checkout@v4
 
-      - name: Show which files I have
-        run: ls -la
-
       - name: Install project packages
         run: npm install
 
-      - name: Start the app for a quick check
-        run: node -e "console.log('App file loads fine, no errors!')"
-
       - name: Run my tests
         run: npm test
+
+      - name: Log in to Docker Hub
+        uses: docker/login-action@v3
+        with:
+          username: ${{ secrets.DOCKER_USERNAME }}
+          password: ${{ secrets.DOCKER_PASSWORD }}
+
+      - name: Build and push the Docker image
+        uses: docker/build-push-action@v5
+        with:
+          context: .
+          push: true
+          tags: ${{ secrets.DOCKER_USERNAME }}/se-251145-husnain:latest
 
       - name: Say pipeline finished
         run: echo "All steps passed! Pipeline for Husnain Salamat (SE-251145) is working."
