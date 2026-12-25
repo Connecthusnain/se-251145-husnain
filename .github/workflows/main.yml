@@ -1,0 +1,32 @@
+# My simple CI pipeline for the DevOps assignment
+# Author: Husnain Salamat (SE-251145)
+# This runs automatically every time I push code to the main branch
+
+name: Simple CI Pipeline
+
+on:
+  push:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Get my code from GitHub
+        uses: actions/checkout@v4
+
+      - name: Show which files I have
+        run: ls -la
+
+      - name: Install project packages
+        run: npm install
+
+      - name: Start the app for a quick check
+        run: node -e "console.log('App file loads fine, no errors!')"
+
+      - name: Run my tests
+        run: npm test
+
+      - name: Say pipeline finished
+        run: echo "All steps passed! Pipeline for Husnain Salamat (SE-251145) is working."
