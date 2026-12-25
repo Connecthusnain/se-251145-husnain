@@ -1,0 +1,12 @@
+{
+    "name": "se-251145-husnain",
+    "version": "1.0.0",
+    "description": "Beginner DevOps CI/CD practice app",
+    "main": "app.js",
+    "scripts": {
+          "start": "node app.js",
+          "test": "echo \"No tests yet - this is a beginner project\" && exit 0"
+    },
+    "author": "Husnain Salamat",
+    "license": "ISC"
+}
